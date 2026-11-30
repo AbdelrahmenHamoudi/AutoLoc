@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.abdelrahmenhamoudi4cce11.domain.Maintenance;
 import tn.esprit.abdelrahmenhamoudi4cce11.service.IMaintenanceService;
+import tn.esprit.abdelrahmenhamoudi4cce11.web.dto.MaintenanceDTO;
 
 @Tag(name = "Maintenances", description = "Gestion des maintenances des véhicules")
 @RestController
@@ -47,7 +48,7 @@ public class MaintenanceController {
     @ApiResponse(responseCode = "400", description = "Données invalides")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Maintenance create(@RequestBody Maintenance maintenance) {
+    public MaintenanceDTO create(@RequestBody Maintenance maintenance) {
         return maintenanceService.create(maintenance);
     }
 

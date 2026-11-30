@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import tn.esprit.abdelrahmenhamoudi4cce11.domain.Maintenance;
 import tn.esprit.abdelrahmenhamoudi4cce11.exception.ResourceNotFoundException;
 import tn.esprit.abdelrahmenhamoudi4cce11.repository.IMaintenanceRepository;
+import tn.esprit.abdelrahmenhamoudi4cce11.web.dto.MaintenanceDTO;
 
 @Service
 @RequiredArgsConstructor
@@ -16,13 +17,16 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     private final IMaintenanceRepository maintenanceRepository;
 
     @Override
-    public Maintenance create(Maintenance maintenance) {
+    public MaintenanceDTO create(Maintenance maintenance) {
         if (maintenance.getIdMaintenance() != null) {
             throw new IllegalArgumentException("Un nouvel objet Maintenance ne doit pas avoir d'identifiant");
         }
         valider(maintenance);
-        return maintenanceRepository.save(maintenance);
+         maintenanceRepository.save(maintenance);
+        return toDTO(maintenance);
     }
+
+
 
     @Override
     public Maintenance findById(Long id) {
@@ -51,6 +55,16 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
             throw new ResourceNotFoundException(RESSOURCE, id);
         }
         maintenanceRepository.deleteById(id);
+    }
+
+    @Override
+    public MaintenanceDTO toDTO(Maintenance maintenance) {
+       MaintenanceDTO dto = new MaintenanceDTO();
+         dto.setIdMaintenance(maintenance.getIdMaintenance());
+         if (maintenance.getVehicule() != null) {
+             dto.setIdVehicule(maintenance.getVehicule().getIdVehicule());
+         }
+        return dto;
     }
 
     private void valider(Maintenance maintenance) {

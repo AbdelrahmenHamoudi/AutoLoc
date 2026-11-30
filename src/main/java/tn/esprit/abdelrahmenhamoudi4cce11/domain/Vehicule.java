@@ -1,6 +1,7 @@
 package tn.esprit.abdelrahmenhamoudi4cce11.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -60,10 +61,12 @@ public class Vehicule {
     StatutVehicule statut;
 
     @ManyToOne(fetch = FetchType.LAZY)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     Agence agence;
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(name = "vehicule_equipement")
+    @JsonIgnore
     Set<Equipement> equipements = new HashSet<>();
 
     @OneToMany(mappedBy = "vehicule", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
